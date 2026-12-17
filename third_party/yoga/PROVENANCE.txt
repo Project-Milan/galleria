@@ -1,0 +1,8 @@
+Yoga v3.2.1 (facebook/yoga, commit 042f5013152eb81c1552dec945b88f7b95ca350f, 2024-12-12)
+https://github.com/facebook/yoga — MIT licence (LICENSE). Only the yoga/ library sources are vendored.
+Used by galleria for flex layout.
+Local changes, each marked "genoa:" (the project this copy was first made for) (yoga/algorithm/CalculateLayout.cpp, FlexLine.cpp, BoundAxis.h), to lay out as browsers do:
+- In a row container, a flex item that isn't stretched and has no definite height is measured at its content height rather than fit to the line, both for its flex basis and for its final size.
+- Flex shrink is scaled by the item's inner flex base size (without padding and border), as CSS specifies.
+- When every item of a line is frozen at a min/max bound, the remaining shrink total is a float residue rather than 0; it's treated as 0 instead of divided by.
+- While distributing free space, an item's min/max (and the padding a content-box min/max adds) resolve their percentages against the container's inner width, the item's containing block, not the container's own owner (a `padding-top: 56.25%` aspect box in a fixed-size column came out as tall as its grandparent was wide).
