@@ -1,16 +1,18 @@
 # galleria
 
-A small web UI runtime in C++20: it runs a page's JavaScript on a document of its own, styles it
-with CSS, lays it out with flexbox and paints it into a list of rectangles and images that any
-renderer can draw. It was written to run the bundled web interface of Minecraft: Bedrock Edition
-(known as Ore UI) outside the game.
+A small web UI runtime in C++20, built for the performance a video game needs: it runs a page's
+JavaScript on a document of its own, styles it with CSS, lays it out with flexbox and paints it into
+a list of rectangles and images that any renderer can draw. It was written to run the bundled web
+interface of Minecraft: Bedrock Edition (known as Ore UI) outside the game.
 
 > Galleria is part of [Project Milan](https://github.com/Project-Milan). It is unofficial and is not
 > affiliated with, endorsed by, or connected to Microsoft or Mojang. It contains none of their code
 > and none of the game's files: no pages, scripts, styles, images or fonts.
 
 Galleria is not a browser. It covers what a bundled, script-built interface uses and little more,
-and it does not draw to a screen: a host takes the draw list and renders it.
+and it does not draw to a screen: a host takes the draw list and renders it. It runs inside the
+host's own frame loop, updated and painted once per frame alongside the rest of the game, with no
+browser process or window behind it.
 
 ![The example page, rendered by galleria](docs/example.png)
 
